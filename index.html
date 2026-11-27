@@ -18,39 +18,7 @@
     height: 100%;
     border: 0;
   }
-  #fullscreen {
-    position: fixed;
-    right: 12px;
-    bottom: 12px;
-    z-index: 1;
-    padding: 8px 14px;
-    font: inherit;
-    border: 0;
-    border-radius: 6px;
-    background: rgba(0, 0, 0, 0.7);
-    color: #fff;
-    cursor: pointer;
-  }
-</style>
+  </style>
 <body>
   <iframe src="https://www.radiojar.com/widget/radio/3hrk70ef2tpwv/player/?trackinfo&show_now" frameborder="0" width="100%" height="100%" scrolling="no"></iframe>
-  <button id="fullscreen" type="button" hidden>Volledig scherm</button>
-  <script>
-    const button = document.getElementById('fullscreen');
-    const root = document.documentElement;
-    const enter = root.requestFullscreen || root.webkitRequestFullscreen;
-    const exit = document.exitFullscreen || document.webkitExitFullscreen;
-    const current = () => document.fullscreenElement || document.webkitFullscreenElement;
-
-    // Niet elk apparaat ondersteunt volledig scherm (bv. iPhone Safari), dan blijft de knop verborgen
-    if (enter && exit) {
-      const update = () => {
-        button.textContent = current() ? 'Verlaat volledig scherm' : 'Volledig scherm';
-      };
-      button.hidden = false;
-      button.addEventListener('click', () => (current() ? exit.call(document) : enter.call(root)));
-      document.addEventListener('fullscreenchange', update);
-      document.addEventListener('webkitfullscreenchange', update);
-    }
-  </script>
 </body>
